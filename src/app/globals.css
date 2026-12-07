@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/* CHRIST COMMERCE design tokens: white canvas, charcoal type, restrained champagne-gold accent. */
+@theme {
+  --color-ink: #151515;
+  --color-ink-soft: #3b3b3b;
+  --color-muted: #6f6a64;
+  --color-line: #e8e4de;
+  --color-line-strong: #d3ccc2;
+  --color-sand: #f6f3ee;
+  --color-surface: #fafafa;
+  --color-sand-deep: #eee7dc;
+  --color-gold: #b39062;
+  --color-gold-deep: #8a6a3f;
+  --color-sale: #8f2f22;
+  --color-success: #2f6b45;
+  --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cormorant), ui-serif, Georgia, serif;
+  --container-site: 90rem;
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ink;
+  }
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-site px-4 sm:px-6 lg:px-10;
+  }
+  .label {
+    @apply text-[11px] font-medium uppercase tracking-[0.16em];
+  }
+  .btn-primary {
+    @apply inline-flex h-12 items-center justify-center gap-2 bg-ink px-7 text-[12px] font-medium uppercase tracking-[0.16em] text-white transition-colors duration-200 hover:bg-ink-soft disabled:cursor-not-allowed disabled:bg-line-strong;
+  }
+  .btn-secondary {
+    @apply inline-flex h-12 items-center justify-center gap-2 border border-ink bg-white px-7 text-[12px] font-medium uppercase tracking-[0.16em] text-ink transition-colors duration-200 hover:bg-ink hover:text-white;
+  }
+  .icon-btn {
+    @apply inline-flex h-10 w-10 items-center justify-center text-ink transition-colors duration-200 hover:text-gold-deep;
+  }
+  .input {
+    @apply h-11 w-full border border-line-strong bg-white px-3 text-[15px] text-ink focus:border-ink focus:outline-none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
