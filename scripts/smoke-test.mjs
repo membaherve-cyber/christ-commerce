@@ -185,7 +185,7 @@ check("sitemap includes department URLs", sm2.text.includes("/fr/men") && sm2.te
 
 check("header uses the transparent brand mark (no black box)", home2.text.includes("christ-commerce-mark-512"));
 check("hero plays the campaign video with poster fallback", home2.text.includes("<video") && home2.text.includes("/videos/christ-commerce-hero.mp4"));
-check("hero poster is a video frame, not the old still", home2.text.includes("/images/hero/hero-poster.jpg") && !home2.text.includes("hero-desktop.jpg") && !home2.text.includes("hero-mobile.jpg"));
+check("hero shows film only, no still photo in the loading path", home2.text.includes("/videos/christ-commerce-hero.mp4") && !home2.text.includes("poster=") && !home2.text.includes("hero-desktop.jpg") && !home2.text.includes("hero-mobile.jpg") && !home2.text.includes("hero-poster.jpg"));
 check("PDP gallery has magnifier markers", pdp.text.includes("data-zoom"));
 check("PDP offers Buy Now", pdp.text.includes("Acheter maintenant"));
 

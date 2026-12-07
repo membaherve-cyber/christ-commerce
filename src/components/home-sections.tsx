@@ -168,7 +168,7 @@ async function HeroSection({ section, locale, dict }: SectionProps) {
   // Scroll-scrubbed cinematic hero while a campaign video is configured.
   if (content.videoUrl) {
     return (
-      <HeroScrub src={content.videoUrl} poster={content.posterImage ?? desktop} label={tx(content.imageAlt, locale)}>
+      <HeroScrub src={content.videoUrl} label={tx(content.imageAlt, locale)}>
         <div aria-hidden="true" className="absolute inset-0 hidden bg-gradient-to-r from-white/92 via-white/55 to-transparent lg:block" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-white/95 via-white/30 to-transparent lg:hidden" />
         <div className="container-site relative flex h-full flex-col justify-end pb-12 sm:pb-16 lg:justify-center lg:pb-0">

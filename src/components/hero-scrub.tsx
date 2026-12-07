@@ -9,17 +9,7 @@ import { useEffect, useRef, type ReactNode } from "react";
  * transport control. Reduced-motion visitors get a still first frame, and the
  * render loop sleeps while the hero is off-screen.
  */
-export function HeroScrub({
-  src,
-  poster,
-  label,
-  children,
-}: {
-  src: string;
-  poster: string;
-  label: string;
-  children: ReactNode;
-}) {
+export function HeroScrub({ src, label, children }: { src: string; label: string; children: ReactNode }) {
   const trackRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -104,12 +94,11 @@ export function HeroScrub({
       <div className="sticky top-0 h-svh w-full overflow-hidden">
         <video
           ref={videoRef}
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full bg-white object-cover"
           src={src}
           muted
           playsInline
           preload="auto"
-          poster={poster}
           aria-label={label}
         />
         {children}
