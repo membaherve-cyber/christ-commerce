@@ -109,7 +109,7 @@ export function ProductCard({
                   setQuickView(true);
                 }
               }}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-ink shadow transition-colors hover:bg-ink hover:text-white"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-ink shadow transition-colors hover:bg-ink hover:text-white"
             >
               <EyeIcon size={17} />
             </span>
@@ -135,7 +135,7 @@ export function ProductCard({
           type="button"
           onClick={quickAdd}
           disabled={!product.inStock}
-          className="mt-3 inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-ink text-[12px] font-medium uppercase tracking-[0.12em] text-white transition-colors hover:bg-ink-soft disabled:cursor-not-allowed disabled:bg-line-strong disabled:text-white"
+          className="mt-3 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-ink text-[12px] font-medium uppercase tracking-[0.12em] text-white transition-colors hover:bg-ink-soft disabled:cursor-not-allowed disabled:bg-line-strong disabled:text-white"
         >
           <CartPlusIcon size={16} />
           {added ? dict.product.added : dict.product.addToCart}

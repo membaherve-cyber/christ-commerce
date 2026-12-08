@@ -113,7 +113,7 @@ export function QuickView({ slug, locale, dict, onClose }: { slug: string; local
                           setQty(1);
                           setAdded(false);
                         }}
-                        className={`inline-flex h-10 min-w-11 items-center justify-center rounded-lg border px-3 text-[14px] transition-colors ${selected[option.key] === value.value ? "border-ink bg-ink text-white" : "border-line-strong hover:border-ink"}`}
+                        className={`inline-flex h-11 min-w-11 items-center justify-center rounded-lg border px-3 text-[14px] transition-colors ${selected[option.key] === value.value ? "border-ink bg-ink text-white" : "border-line-strong hover:border-ink"}`}
                       >
                         {value.label}
                       </button>

@@ -95,20 +95,20 @@ export function SiteHeader({
     { href: href("/pages/confidentialite"), label: dict.links.privacy },
   ];
   const linkClass =
-    "inline-flex items-center gap-1 text-[13px] font-medium uppercase tracking-[0.12em] text-ink transition-colors hover:text-gold-deep";
+    "inline-flex items-center gap-1 py-3 text-[13px] font-medium uppercase tracking-[0.12em] text-ink transition-colors hover:text-gold-deep";
 
   // NOTE: the drawer is a sibling of <header> (not a child): backdrop-blur on the
   // sticky bar creates a containing block that would trap any fixed descendant.
   return (
     <>
     <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
-      <div className="container-site flex h-16 items-center gap-4 lg:h-[76px] lg:gap-8">
-        <button type="button" onClick={() => setDrawer(true)} className="icon-btn -ml-2 lg:hidden" aria-label={dict.openMenu} aria-expanded={drawer}>
+      <div className="container-site flex h-16 items-center gap-2 sm:gap-4 lg:h-[76px] lg:gap-8">
+        <button type="button" onClick={() => setDrawer(true)} className="icon-btn -ml-2 shrink-0 lg:hidden" aria-label={dict.openMenu} aria-expanded={drawer}>
           <MenuIcon size={22} />
         </button>
 
         <Link href={href("/")} aria-label={`${brand} — ${dict.header.home}`}>
-          <BrandLogo markSize={48} priority textClassName="whitespace-nowrap text-[17px] tracking-[0.14em] sm:text-[20px]" />
+          <BrandLogo markSize={44} priority textClassName="whitespace-nowrap text-[15px] tracking-[0.14em] min-[400px]:text-[17px] sm:text-[20px]" />
         </Link>
 
         <nav aria-label={dict.mainNav} className="hidden min-w-0 flex-1 items-center justify-center gap-7 lg:flex">
@@ -201,30 +201,30 @@ export function SiteHeader({
             <label htmlFor="header-search" className="sr-only">
               {dict.search}
             </label>
-            <div className="flex h-10 w-52 items-center gap-2 rounded-full border border-line bg-surface px-4 transition-colors focus-within:border-ink">
+            <div className="flex h-12 w-52 items-center gap-2 rounded-full border border-line bg-surface px-4 transition-colors focus-within:border-ink">
               <input
                 id="header-search"
                 name="q"
                 type="search"
                 maxLength={100}
                 placeholder={dict.searchPlaceholder}
-                className="w-full bg-transparent text-[14px] outline-none placeholder:text-muted"
+                className="h-full w-full bg-transparent text-[14px] outline-none placeholder:text-muted"
               />
-              <button type="submit" aria-label={dict.searchSubmit}>
+              <button type="submit" aria-label={dict.searchSubmit} className="icon-btn h-11 w-11 shrink-0">
                 <SearchIcon size={17} className="text-muted" />
               </button>
             </div>
           </form>
-          <button type="button" className="icon-btn xl:hidden" aria-label={dict.search} aria-expanded={mobileSearch} onClick={() => setMobileSearch((v) => !v)}>
+          <button type="button" className="icon-btn hidden shrink-0 min-[400px]:inline-flex xl:hidden" aria-label={dict.search} aria-expanded={mobileSearch} onClick={() => setMobileSearch((v) => !v)}>
             <SearchIcon />
           </button>
-          <Link href={href("/account")} className="icon-btn hidden sm:inline-flex" aria-label={dict.header.account}>
+          <Link href={href("/account")} className="icon-btn hidden shrink-0 sm:inline-flex" aria-label={dict.header.account}>
             <UserIcon />
           </Link>
-          <Link href={href("/wishlist")} className="icon-btn relative hidden sm:inline-flex" aria-label={`${dict.wishlist.title}`}>
+          <Link href={href("/wishlist")} className="icon-btn relative hidden shrink-0 sm:inline-flex" aria-label={`${dict.wishlist.title}`}>
             <HeartIcon />
           </Link>
-          <Link href={href("/cart")} className="icon-btn relative" aria-label={`${dict.nav.cart} (${count})`}>
+          <Link href={href("/cart")} className="icon-btn relative shrink-0" aria-label={`${dict.nav.cart} (${count})`}>
             <BagIcon />
             {count > 0 && (
               <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold-deep px-1 text-[10px] font-semibold leading-none text-white">

@@ -6,6 +6,7 @@ import "../globals.css";
 import { AnnouncementBar } from "@/components/announcement-bar";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { ServiceWorkerRegister } from "@/components/sw-register";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
 import { BUSINESS } from "@/lib/business";
 import { isLocale } from "@/i18n/config";
@@ -73,6 +74,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         </main>
         <SiteFooter locale={locale} dict={dict} categories={categories} departments={departments} />
         <WhatsAppFloat locale={locale} dict={dict} />
+        <ServiceWorkerRegister />
       </body>
     </html>
   );

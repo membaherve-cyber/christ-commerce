@@ -25,13 +25,13 @@ export function NewsletterForm({ locale, labels }: { locale: Locale; labels: Dic
         <label htmlFor="newsletter-email" className="sr-only">
           {labels.label}
         </label>
-        <input id="newsletter-email" name="email" type="email" required autoComplete="email" placeholder={labels.placeholder} aria-describedby="newsletter-status" className="input flex-1" />
+        <input id="newsletter-email" name="email" type="email" required autoComplete="email" placeholder={labels.placeholder} aria-describedby="newsletter-status" className="input min-h-11 flex-1" />
         <button type="submit" disabled={pending} className="btn-primary shrink-0">
           {labels.submit}
         </button>
       </div>
       <label className="mt-3 flex cursor-pointer items-start gap-2.5 text-[13px] text-ink-soft">
-        <input type="checkbox" name="consent" value="on" required className="mt-0.5 h-4 w-4 shrink-0 accent-ink" />
+        <input type="checkbox" name="consent" value="on" required className="mt-0.5 h-5 w-5 shrink-0 accent-ink" />
         <span>
           {labels.agree} — <a href={`/${locale}/pages/confidentialite`} className="link-underline">{labels.privacy}</a>
         </span>

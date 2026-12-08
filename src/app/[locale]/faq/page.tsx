@@ -38,7 +38,7 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
               {item.question}
               <PlusIcon size={18} className="shrink-0 transition-transform duration-300 group-open:rotate-45" />
             </summary>
-            <p className="pb-6 text-[15px] leading-relaxed text-ink-soft">{item.answer}</p>
+            <p className="pb-6 text-base leading-relaxed text-ink-soft">{item.answer}</p>
           </details>
         ))}
       </div>

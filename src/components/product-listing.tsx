@@ -94,7 +94,7 @@ export async function ProductListing({
     ])}`;
   const active = parsed.filters.sizes.length + parsed.filters.lengths.length + parsed.filters.colours.length + Number(parsed.filters.inStock) + Number(parsed.filters.onSale) + Number(parsed.filters.min != null || parsed.filters.max != null);
   const count = result.total === 1 ? dict.listing.countOne : t(dict.listing.count, { n: result.total });
-  const chip = "inline-flex h-9 min-w-10 cursor-pointer items-center justify-center border border-line-strong px-3 text-[13px] transition-colors hover:border-ink peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-ink";
+  const chip = "inline-flex h-11 min-w-11 cursor-pointer items-center justify-center border border-line-strong px-3 text-[13px] transition-colors hover:border-ink peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-ink";
   const legend = "label mb-4 block text-ink";
 
   return (
@@ -137,11 +137,11 @@ export async function ProductListing({
               <legend className={legend}>{dict.listing.availability}</legend>
               <div className="space-y-3">
                 <label className="flex cursor-pointer items-center gap-3 text-[14px] text-ink-soft">
-                  <input type="checkbox" name="stock" value="1" defaultChecked={parsed.filters.inStock} className="h-4 w-4 accent-ink" />
+                  <input type="checkbox" name="stock" value="1" defaultChecked={parsed.filters.inStock} className="h-5 w-5 accent-ink" />
                   {dict.listing.inStockOnly}
                 </label>
                 <label className="flex cursor-pointer items-center gap-3 text-[14px] text-ink-soft">
-                  <input type="checkbox" name="sale" value="1" defaultChecked={parsed.filters.onSale} className="h-4 w-4 accent-ink" />
+                  <input type="checkbox" name="sale" value="1" defaultChecked={parsed.filters.onSale} className="h-5 w-5 accent-ink" />
                   {dict.listing.onSaleOnly}
                 </label>
               </div>
@@ -149,9 +149,9 @@ export async function ProductListing({
             <fieldset>
               <legend className={legend}>{dict.listing.price}</legend>
               <div className="flex items-center gap-2">
-                <input type="number" name="min" min={0} step={500} inputMode="numeric" defaultValue={parsed.filters.min} placeholder={dict.listing.min} aria-label={dict.listing.min} className="input h-10 px-3" />
+                <input type="number" name="min" min={0} step={500} inputMode="numeric" defaultValue={parsed.filters.min} placeholder={dict.listing.min} aria-label={dict.listing.min} className="input h-11 px-3" />
                 <span aria-hidden="true" className="text-muted">–</span>
-                <input type="number" name="max" min={0} step={500} inputMode="numeric" defaultValue={parsed.filters.max} placeholder={dict.listing.max} aria-label={dict.listing.max} className="input h-10 px-3" />
+                <input type="number" name="max" min={0} step={500} inputMode="numeric" defaultValue={parsed.filters.max} placeholder={dict.listing.max} aria-label={dict.listing.max} className="input h-11 px-3" />
               </div>
             </fieldset>
             {result.facets.sizes.length > 0 && (
@@ -186,7 +186,7 @@ export async function ProductListing({
                 <div className="space-y-3">
                   {result.facets.colours.map((colour) => (
                     <label key={colour} className="flex cursor-pointer items-center gap-3 text-[14px] text-ink-soft">
-                      <input type="checkbox" name="colour" value={colour} defaultChecked={parsed.filters.colours.includes(colour)} className="h-4 w-4 accent-ink" />
+                      <input type="checkbox" name="colour" value={colour} defaultChecked={parsed.filters.colours.includes(colour)} className="h-5 w-5 accent-ink" />
                       {colour}
                     </label>
                   ))}
@@ -211,7 +211,7 @@ export async function ProductListing({
             </p>
             <label className="flex items-center gap-2 text-[13px]">
               <span className="text-muted">{dict.listing.sort}</span>
-              <select form="listing-filters" name="sort" defaultValue={parsed.sort} className="h-9 border border-line bg-white px-2 text-[13px] focus:border-ink focus:outline-none">
+              <select form="listing-filters" name="sort" defaultValue={parsed.sort} className="h-11 border border-line bg-white px-2 text-[13px] focus:border-ink focus:outline-none">
                 <option value="featured">{dict.listing.sortFeatured}</option>
                 <option value="newest">{dict.listing.sortNewest}</option>
                 <option value="price-asc">{dict.listing.sortPriceAsc}</option>
@@ -240,13 +240,13 @@ export async function ProductListing({
           {result.pageCount > 1 && (
             <nav aria-label={t(dict.listing.pageOf, { page: result.page, total: result.pageCount })} className="mt-14 flex items-center justify-center gap-4">
               {result.page > 1 && (
-                <Link href={state(result.page - 1)} rel="prev" className="btn-secondary h-10 px-5">
+                <Link href={state(result.page - 1)} rel="prev" className="btn-secondary h-11 px-5">
                   {dict.listing.previous}
                 </Link>
               )}
               <span className="text-[13px] text-muted">{t(dict.listing.pageOf, { page: result.page, total: result.pageCount })}</span>
               {result.page < result.pageCount && (
-                <Link href={state(result.page + 1)} rel="next" className="btn-secondary h-10 px-5">
+                <Link href={state(result.page + 1)} rel="next" className="btn-secondary h-11 px-5">
                   {dict.listing.next}
                 </Link>
               )}

@@ -189,5 +189,11 @@ check("hero shows film only, no still photo in the loading path", home2.text.inc
 check("PDP gallery has magnifier markers", pdp.text.includes("data-zoom"));
 check("PDP offers Buy Now", pdp.text.includes("Acheter maintenant"));
 
+check("PWA manifest served", (await get("/manifest.webmanifest")).res.headers.get("content-type")?.includes("manifest"));
+check("service worker served", (await get("/sw.js")).res.status === 200);
+check("apple touch icon served", (await get("/apple-icon.png")).res.status === 200);
+check("offline page responds", (await get("/fr/offline")).res.status === 200);
+check("theme-color + apple icon linked", home2.text.includes('name="theme-color"') && home2.text.includes("apple-touch-icon"));
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

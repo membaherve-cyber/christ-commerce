@@ -155,13 +155,13 @@ export function PurchasePanel({ locale, product, dict, url }: { locale: Locale; 
 
       <div className="mt-3 flex gap-3">
         <div className="inline-flex h-12 shrink-0 items-center border border-line-strong">
-          <button type="button" onClick={() => setQty((value) => Math.max(1, value - 1))} disabled={!variant || qty <= 1} aria-label={labels.decrease} className="inline-flex h-full w-10 items-center justify-center hover:bg-sand disabled:text-line-strong">
+          <button type="button" onClick={() => setQty((value) => Math.max(1, value - 1))} disabled={!variant || qty <= 1} aria-label={labels.decrease} className="inline-flex h-full w-11 items-center justify-center hover:bg-sand disabled:text-line-strong">
             −
           </button>
           <span className="w-8 text-center text-[14px] tabular-nums" aria-live="polite">
             {qty}
           </span>
-          <button type="button" onClick={() => setQty((value) => Math.min(Math.max(1, available), value + 1))} disabled={!variant || qty >= available} aria-label={labels.increase} className="inline-flex h-full w-10 items-center justify-center hover:bg-sand disabled:text-line-strong">
+          <button type="button" onClick={() => setQty((value) => Math.min(Math.max(1, available), value + 1))} disabled={!variant || qty >= available} aria-label={labels.increase} className="inline-flex h-full w-11 items-center justify-center hover:bg-sand disabled:text-line-strong">
             +
           </button>
         </div>

@@ -128,11 +128,11 @@ export function CartView({ locale, dict }: { locale: Locale; dict: Dictionary })
                     <div className="mt-auto flex items-center justify-between gap-4 pt-4">
                       {line.available > 0 ? (
                         <div className="inline-flex h-10 items-center border border-line-strong">
-                          <button type="button" onClick={() => setCartQty(item.variantId, Math.max(1, Math.min(item.qty, line.available) - 1))} aria-label={labels.decrease} className="h-full w-10 hover:bg-sand">
+                          <button type="button" onClick={() => setCartQty(item.variantId, Math.max(1, Math.min(item.qty, line.available) - 1))} aria-label={labels.decrease} className="h-full w-11 hover:bg-sand">
                             −
                           </button>
                           <span className="w-8 text-center text-[14px] tabular-nums">{Math.min(item.qty, line.available)}</span>
-                          <button type="button" onClick={() => setCartQty(item.variantId, Math.min(line.available, item.qty + 1))} aria-label={labels.increase} disabled={item.qty >= line.available} className="h-full w-10 hover:bg-sand disabled:text-line-strong">
+                          <button type="button" onClick={() => setCartQty(item.variantId, Math.min(line.available, item.qty + 1))} aria-label={labels.increase} disabled={item.qty >= line.available} className="h-full w-11 hover:bg-sand disabled:text-line-strong">
                             +
                           </button>
                         </div>

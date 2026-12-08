@@ -91,7 +91,7 @@ export function HeroScrub({ src, label, children }: { src: string; label: string
 
   return (
     <section ref={trackRef} className="relative bg-white" style={{ height: "250vh" }}>
-      <div className="sticky top-0 h-svh w-full overflow-hidden">
+      <div className="sticky top-0 h-svh min-h-dvh w-full overflow-hidden">
         <video
           ref={videoRef}
           className="absolute inset-0 h-full w-full bg-white object-cover"

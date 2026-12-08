@@ -13,7 +13,7 @@ export function LanguageSwitcher({ locale }: { locale: Locale }) {
     return parts.join("/") || `/${target}`;
   };
   return (
-    <div role="group" aria-label="Langue / Language" className="flex items-center gap-2 text-[12px] tracking-[0.12em]">
+    <div role="group" aria-label="Langue / Language" className="flex items-center gap-1 text-[12px] tracking-[0.12em]">
       {locales.map((target, index) => (
         <span key={target} className="flex items-center gap-2">
           {index > 0 && (
@@ -29,7 +29,7 @@ export function LanguageSwitcher({ locale }: { locale: Locale }) {
             onClick={() => {
               document.cookie = `NEXT_LOCALE=${target}; path=/; max-age=31536000; samesite=lax`;
             }}
-            className={target === locale ? "font-semibold text-ink" : "text-muted transition-colors hover:text-ink"}
+            className={`inline-flex min-h-11 min-w-11 items-center justify-center px-1.5 ${target === locale ? "font-semibold text-ink" : "text-muted transition-colors hover:text-ink"}`}
           >
             {target.toUpperCase()}
           </Link>

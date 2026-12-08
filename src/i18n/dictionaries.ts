@@ -237,6 +237,11 @@ const fr = {
   testimonials: {
     verified: "Achat vérifié",
   },
+  offline: {
+    title: "Vous êtes hors ligne",
+    text: "Vérifiez votre connexion internet puis réessayez. Les pages déjà visitées restent disponibles.",
+    retry: "Réessayer",
+  },
   notice: "Aperçu : les produits affichés sont des exemples en attendant le catalogue officiel.",
   hero: { eyebrow: "Douala · Livraison partout au Cameroun" },
   home: {
@@ -575,6 +580,11 @@ const en: Dictionary = {
   },
   testimonials: {
     verified: "Verified purchase",
+  },
+  offline: {
+    title: "You are offline",
+    text: "Check your internet connection and try again. Pages you already visited stay available.",
+    retry: "Try again",
   },
   notice: "Site preview: the products shown are samples until the official catalogue is loaded.",
   hero: { eyebrow: "Douala · Delivery across Cameroon" },

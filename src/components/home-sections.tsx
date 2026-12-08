@@ -109,7 +109,7 @@ function SectionHead({ title, eyebrow, action }: { title: string; eyebrow?: stri
       {action && (
         <Link
           href={action.href}
-          className="group inline-flex shrink-0 items-center gap-1.5 pb-1 text-[12px] font-medium uppercase tracking-[0.14em] text-ink"
+          className="group inline-flex min-h-11 shrink-0 items-center gap-1.5 text-[12px] font-medium uppercase tracking-[0.14em] text-ink"
         >
           {action.label}
           <ArrowRightIcon size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
@@ -132,10 +132,10 @@ async function HeroSection({ section, locale, dict }: SectionProps) {
           {tx(content.eyebrow, locale)}
         </p>
       )}
-      <h1 className="mt-4 font-display text-[2.5rem] font-medium leading-[1.04] text-ink sm:text-6xl">
+      <h1 className="mt-4 font-display font-medium leading-[1.04] text-ink text-[clamp(2.4rem,6vw+1rem,4rem)]">
         {tx(content.title, locale)}
       </h1>
-      {content.text && <p className="mt-4 max-w-md text-[15px] leading-relaxed text-ink-soft sm:text-[16px]">{tx(content.text, locale)}</p>}
+      {content.text && <p className="mt-4 max-w-md text-base leading-relaxed text-ink-soft">{tx(content.text, locale)}</p>}
       <div className="mt-7 flex flex-wrap gap-3">
         {content.ctaHref && (
           <Link href={localePath(locale, content.ctaHref)} className="btn-primary rounded-full">
@@ -441,7 +441,7 @@ async function NewsletterSocialSection({ section, locale, dict }: SectionProps) 
               href={whatsappUrl(WHATSAPP_TEMPLATES.general[locale])}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full bg-ink px-5 text-[12px] font-medium uppercase tracking-[0.12em] text-white transition-colors hover:bg-ink-soft"
+              className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-ink px-5 text-[12px] font-medium uppercase tracking-[0.12em] text-white transition-colors hover:bg-ink-soft"
             >
               <WhatsAppIcon size={16} />
               {dict.social.followUs}

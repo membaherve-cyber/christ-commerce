@@ -65,21 +65,21 @@ export async function SiteFooter({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 transition-colors hover:border-gold hover:text-gold"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 transition-colors hover:border-gold hover:text-gold"
               >
                 <WhatsAppIcon size={17} />
               </a>
             </li>
             {social.facebookUrl && (
               <li>
-                <a href={social.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 transition-colors hover:border-gold hover:text-gold">
+                <a href={social.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 transition-colors hover:border-gold hover:text-gold">
                   f
                 </a>
               </li>
             )}
             {social.instagramUrl && (
               <li>
-                <a href={social.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 transition-colors hover:border-gold hover:text-gold">
+                <a href={social.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 transition-colors hover:border-gold hover:text-gold">
                   ig
                 </a>
               </li>

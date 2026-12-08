@@ -26,6 +26,9 @@
   }
   body {
     @apply bg-white font-sans text-ink antialiased;
+    /* Page-level horizontal-scroll guard that (unlike overflow-x: hidden)
+       preserves position: sticky for the scroll-scrub hero. */
+    overflow-x: clip;
   }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-ink;
@@ -52,7 +55,7 @@
     @apply inline-flex h-12 items-center justify-center gap-2 border border-ink bg-white px-7 text-[12px] font-medium uppercase tracking-[0.16em] text-ink transition-colors duration-200 hover:bg-ink hover:text-white;
   }
   .icon-btn {
-    @apply inline-flex h-10 w-10 items-center justify-center text-ink transition-colors duration-200 hover:text-gold-deep;
+    @apply inline-flex h-11 w-11 items-center justify-center text-ink transition-colors duration-200 hover:text-gold-deep;
   }
   .input {
     @apply h-11 w-full border border-line-strong bg-white px-3 text-[15px] text-ink focus:border-ink focus:outline-none;

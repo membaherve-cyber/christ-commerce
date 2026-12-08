@@ -20,7 +20,7 @@ export function RichText({ text, className }: { text: string; className?: string
     .map((block) => block.trim())
     .filter(Boolean);
   return (
-    <div className={className ?? "space-y-4 text-[15px] leading-relaxed text-ink-soft"}>
+    <div className={className ?? "space-y-4 text-base leading-relaxed text-ink-soft"}>
       {blocks.map((block, index) => {
         const lines = block.split("\n");
         const heading = lines[0]?.startsWith("## ") ? lines[0].slice(3) : null;

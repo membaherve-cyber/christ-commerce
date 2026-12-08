@@ -79,14 +79,16 @@ export default async function ProductPage({ params }: { params: Params }) {
       </nav>
 
       <div className="mt-6 grid gap-8 lg:mt-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
-        <ProductGallery
-          images={product.images}
-          name={product.name}
-          previous={dict.listing.previous}
-          next={dict.listing.next}
-        />
+        <div className="min-w-0">
+          <ProductGallery
+            images={product.images}
+            name={product.name}
+            previous={dict.listing.previous}
+            next={dict.listing.next}
+          />
+        </div>
 
-        <div className="lg:sticky lg:top-32 lg:self-start">
+        <div className="min-w-0 lg:sticky lg:top-32 lg:self-start">
           <p className="label text-muted">{product.categoryName}</p>
           <h1 className="mt-2 font-display text-[2rem] font-medium leading-tight text-ink md:text-[2.6rem]">{product.name}</h1>
           <p className="mt-2 text-[12px] text-muted">
