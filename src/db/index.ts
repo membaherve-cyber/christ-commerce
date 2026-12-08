@@ -21,4 +21,7 @@ if (process.env.NODE_ENV !== "production") {
   globalForDb.__arenaNextJsPostgresqlPool = pool;
 }
 
+// Self-hosted Postgres (same server via Docker Compose): a single long-lived
+// pool is correct here. Migrations always run with the direct connection
+// string (see drizzle.config.ts).
 export const db = drizzle(pool);

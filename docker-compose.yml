@@ -1,0 +1,42 @@
+# CHRIST COMMERCE — self-hosted stack: app + PostgreSQL on the SAME server.
+#
+# First run (on the server):
+#   cp .env.production.example .env.production   # then set real secrets inside
+#   docker compose --env-file .env.production up -d --build
+#   docker compose --env-file .env.production logs -f app
+#
+# The app container migrates (drizzle-kit push) and seeds idempotently on
+# every start, so updates are just: git pull && docker compose up -d --build.
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-christ}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.production}
+      POSTGRES_DB: ${POSTGRES_DB:-christ_commerce}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-christ} -d ${POSTGRES_DB:-christ_commerce}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-christ}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-christ_commerce}
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+      PGHOST: db
+      PGPORT: 5432
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

@@ -2,7 +2,21 @@
 
 Retail and wholesale fashion storefront for CHRIST COMMERCE, Douala. French and English, prices in XAF.
 
-## Commands
+## Self-hosted production (app + PostgreSQL on the same server)
+
+```bash
+cp .env.production.example .env.production   # set POSTGRES_PASSWORD + NEXT_PUBLIC_SITE_URL
+docker compose --env-file .env.production up -d --build
+docker compose --env-file .env.production logs -f app
+```
+
+The app container waits for Postgres, applies the schema (`drizzle-kit
+push`, no-op when in sync), loads idempotent seed data, then serves the
+storefront on `APP_PORT` (default 3000). Updates: `git pull` and rebuild.
+Data lives in the `pgdata` volume; back it up with `pg_dump` on your
+schedule. No external database or cloud account is required.
+
+## Commands (local development)
 
 ```bash
 npx drizzle-kit push                       # create or update tables
