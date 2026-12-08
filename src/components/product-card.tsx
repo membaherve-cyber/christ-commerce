@@ -54,7 +54,17 @@ export function ProductCard({
 
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white transition-shadow duration-300 hover:shadow-[0_16px_40px_rgba(16,24,40,0.10)]">
-      <Link href={href} className="block" aria-label={product.name}>
+      {/* The photo opens the quick-view popup (preview, price, options, delivery);
+          the title below keeps a plain link to the full page for SEO and no-JS. */}
+      <a
+        href={href}
+        onClick={(event) => {
+          event.preventDefault();
+          setQuickView(true);
+        }}
+        className="block cursor-pointer"
+        aria-label={`${product.name} — ${dict.quickview.title}`}
+      >
         <div className="relative aspect-[4/5] overflow-hidden bg-sand">
           {product.image ? (
             <>
@@ -115,7 +125,7 @@ export function ProductCard({
             </span>
           </span>
         </div>
-      </Link>
+      </a>
       <WishlistButton productId={product.id} addLabel={dict.wishlist.add} removeLabel={dict.wishlist.remove} />
       <div className="flex flex-1 flex-col p-3.5 sm:p-4">
         <p className="text-[11px] uppercase tracking-[0.12em] text-muted">{product.categoryName}</p>

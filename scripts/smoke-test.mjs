@@ -195,5 +195,7 @@ check("apple touch icon served", (await get("/apple-icon.png")).res.status === 2
 check("offline page responds", (await get("/fr/offline")).res.status === 200);
 check("theme-color + apple icon linked", home2.text.includes('name="theme-color"') && home2.text.includes("apple-touch-icon"));
 
+check("account page offers sign-in and registration", (await get("/fr/account")).text.includes("Se connecter") && (await get("/fr/account")).text.includes("Créer un compte"));
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

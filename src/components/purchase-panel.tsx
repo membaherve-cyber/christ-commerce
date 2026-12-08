@@ -75,7 +75,7 @@ export function PurchasePanel({ locale, product, dict, url }: { locale: Locale; 
       return;
     }
     const result = addToCart({ variantId: variant.id, productId: product.id }, qty, variant.available);
-    if (result !== "unavailable") router.push(localePath(locale, "/checkout"));
+    if (result !== "unavailable") router.push(localePath(locale, "/cart"));
     else setMessage({ text: labels.outOfStock });
   };
 

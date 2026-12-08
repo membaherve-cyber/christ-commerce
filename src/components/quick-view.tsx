@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { CloseIcon } from "@/components/icons";
+import { CloseIcon, ReturnIcon, TruckIcon } from "@/components/icons";
 import { ZoomLens } from "@/components/zoom-lens";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { addToCart } from "@/lib/cart";
 import type { ProductDetail } from "@/lib/catalog";
-import { formatPrice, localePath } from "@/lib/format";
+import { BUSINESS } from "@/lib/business";
+import { formatPrice, localePath, t } from "@/lib/format";
 
 /**
  * Quick-view dialog: live product data from the API (never cached prices),
@@ -145,7 +146,7 @@ export function QuickView({ slug, locale, dict, onClose }: { slug: string; local
                     if (!variant || available <= 0) return;
                     if (addToCart({ variantId: variant.id, productId: product.id }, qty, available) !== "unavailable") {
                       onClose();
-                      router.push(localePath(locale, "/checkout"));
+                      router.push(localePath(locale, "/cart"));
                     }
                   }}
                   disabled={!variant || available <= 0}
@@ -154,6 +155,31 @@ export function QuickView({ slug, locale, dict, onClose }: { slug: string; local
                   {dict.product.buyNow}
                 </button>
               </div>
+              <p className="mt-3 text-[13px] font-medium text-ink" aria-live="polite">
+                {!variant && product.options.length > 0
+                  ? dict.product.selectOptions
+                  : available <= 0
+                    ? dict.product.outOfStock
+                    : available <= product.lowStockThreshold
+                      ? t(dict.product.lowStock, { n: available })
+                      : dict.product.inStock}
+              </p>
+              <ul className="mt-3 space-y-1.5 text-[13px] text-ink-soft">
+                <li className="flex items-center gap-2">
+                  <TruckIcon size={16} className="shrink-0 text-gold-deep" />
+                  {dict.product.deliveryLine}
+                </li>
+                <li className="flex items-center gap-2">
+                  <ReturnIcon size={16} className="shrink-0 text-gold-deep" />
+                  {t(dict.product.returnsLine, { n: BUSINESS.returnDays })}
+                </li>
+                {product.wholesalePrice != null && (
+                  <li className="flex items-center gap-2">
+                    <span className="font-medium text-ink">{formatPrice(product.wholesalePrice, locale)}</span>
+                    <span className="text-muted">{dict.product.wholesale}</span>
+                  </li>
+                )}
+              </ul>
               {!variant && product.options.length > 0 && <p className="mt-3 text-[13px] text-muted">{dict.quickview.selectOptions}</p>}
               <Link href={localePath(locale, `/product/${product.slug}`)} className="link-underline mt-5 inline-block text-[13px] uppercase tracking-[0.12em]">
                 {dict.quickview.viewDetails}

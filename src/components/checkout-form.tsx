@@ -20,7 +20,22 @@ const METHOD_NAMES: Record<Method["id"], string> = {
 };
 
 /** Checkout: the browser sends what to buy; the server re-prices and checks stock before confirming. */
-export function CheckoutForm({ locale, dict, zones, methods }: { locale: Locale; dict: Dictionary; zones: Zone[]; methods: Method[] }) {
+export type CheckoutInitial = { name: string; phone: string; email: string; city: string | null; address: string | null };
+
+export function CheckoutForm({
+  locale,
+  dict,
+  zones,
+  methods,
+  initial,
+}: {
+  locale: Locale;
+  dict: Dictionary;
+  zones: Zone[];
+  methods: Method[];
+  /** Signed-in customers get their details prefilled; guests start blank. */
+  initial?: CheckoutInitial | null;
+}) {
   const labels = dict.checkout;
   const router = useRouter();
   const items = useCart();
@@ -30,7 +45,17 @@ export function CheckoutForm({ locale, dict, zones, methods }: { locale: Locale;
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
-  const [form, setForm] = useState({ name: "", phone: "", whatsapp: "", email: "", city: "Douala", zoneId: zones[0]?.id ?? "", address: "", instructions: "", paymentMethod: "cash_on_delivery" as Method["id"] });
+  const [form, setForm] = useState({
+    name: initial?.name ?? "",
+    phone: initial?.phone ?? "",
+    whatsapp: "",
+    email: initial?.email ?? "",
+    city: initial?.city || "Douala",
+    zoneId: zones[0]?.id ?? "",
+    address: initial?.address ?? "",
+    instructions: "",
+    paymentMethod: "cash_on_delivery" as Method["id"],
+  });
   const idsKey = [...new Set(items.map((item) => item.variantId))].sort().join(",");
 
   useEffect(() => {

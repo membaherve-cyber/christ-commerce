@@ -256,6 +256,8 @@ export const orders = pgTable(
     status: orderStatusEnum("status").notNull().default("order_received"),
     paymentMethod: paymentMethodEnum("payment_method").notNull(),
     paymentStatus: paymentStatusEnum("payment_status").notNull().default("unpaid"),
+    /** Registered customer, if the order was placed signed in (guests stay null). */
+    customerId: uuid("customer_id").references(() => customers.id, { onDelete: "set null" }),
     customerName: text("customer_name").notNull(),
     customerPhone: text("customer_phone").notNull(),
     customerWhatsapp: text("customer_whatsapp"),
@@ -278,6 +280,7 @@ export const orders = pgTable(
   },
   (t) => [
     index("orders_status_idx").on(t.status),
+    index("orders_customer_idx").on(t.customerId),
     check("orders_amounts_valid", sql`${t.subtotal} >= 0 AND ${t.total} >= 0`),
   ],
 );
@@ -455,3 +458,35 @@ export const productReviews = pgTable("product_reviews", {
   isApproved: boolean("is_approved").notNull().default(false),
   createdAt: createdAt(),
 });
+
+/* ------------------------------------------------------------------
+   Customer accounts: visitors can always check out as guests; registered
+   customers get prefilled checkout and an order history. Passwords are
+   scrypt-hashed; sessions are opaque random tokens (sha256 stored).
+   ------------------------------------------------------------------ */
+export const customers = pgTable("customers", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  name: text("name").notNull(),
+  phone: text("phone").notNull(),
+  email: text("email").notNull().unique(),
+  passwordHash: text("password_hash").notNull(),
+  city: text("city"),
+  address: text("address"),
+  locale: text("locale").notNull().default("fr"),
+  createdAt: createdAt(),
+  updatedAt: updatedAt(),
+});
+
+export const customerSessions = pgTable(
+  "customer_sessions",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    customerId: uuid("customer_id")
+      .notNull()
+      .references(() => customers.id, { onDelete: "cascade" }),
+    tokenHash: text("token_hash").notNull().unique(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [index("customer_sessions_customer_idx").on(t.customerId)],
+);

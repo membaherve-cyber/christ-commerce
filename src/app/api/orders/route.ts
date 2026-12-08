@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
+import { getSessionCustomer } from "@/lib/customer-auth";
 import { createOrder, OrderError } from "@/lib/orders";
 import { logger } from "@/lib/logger";
 import { rateLimit } from "@/lib/rate-limit";
@@ -53,7 +54,9 @@ export async function POST(request: NextRequest) {
     );
   }
   try {
-    const order = await createOrder(parsed.data);
+    // Signed-in customers get the order linked to their account; guests check out anonymously.
+    const session = await getSessionCustomer().catch(() => null);
+    const order = await createOrder({ ...parsed.data, customerId: session?.id });
     return NextResponse.json(order, { status: order.replayed ? 200 : 201, headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     if (error instanceof OrderError) {

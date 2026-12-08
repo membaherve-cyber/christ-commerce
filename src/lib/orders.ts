@@ -3,6 +3,7 @@ import { and, eq, inArray, sql } from "drizzle-orm";
 import { db } from "@/db";
 import {
   categories,
+  customers,
   deliveryZones,
   orderItems,
   orders,
@@ -61,6 +62,8 @@ export function canTransition(from: OrderStatus, to: OrderStatus): boolean {
 export type CreateOrderInput = {
   idempotencyKey: string;
   locale: Locale;
+  /** Signed-in customer placing the order (guests omit it). */
+  customerId?: string;
   items: Array<{ variantId: string; quantity: number }>;
   customer: {
     name: string;
@@ -156,6 +159,7 @@ export async function createOrder(input: CreateOrderInput): Promise<OrderSummary
           status: "order_received",
           paymentMethod: input.paymentMethod,
           paymentStatus: "unpaid",
+          customerId: input.customerId ?? null,
           customerName: input.customer.name,
           customerPhone: input.customer.phone,
           customerWhatsapp: input.customer.whatsapp || null,
@@ -200,6 +204,13 @@ export async function createOrder(input: CreateOrderInput): Promise<OrderSummary
           reservedDelta: line.quantity,
           reference: orderNumber,
         });
+      }
+
+      if (input.customerId) {
+        await tx
+          .update(customers)
+          .set({ city: input.customer.city, address: input.customer.address, updatedAt: new Date() })
+          .where(eq(customers.id, input.customerId));
       }
 
       return {
@@ -277,6 +288,26 @@ export async function transitionOrder(orderId: string, to: OrderStatus): Promise
       .where(eq(orders.id, orderId));
     return { changed: true, status: to };
   });
+}
+
+/** Orders of a signed-in customer, newest first, for the account dashboard. */
+export async function getCustomerOrders(customerId: string) {
+  const rows = await db
+    .select({
+      id: orderItems.orderId,
+      orderNumber: orders.orderNumber,
+      status: orders.status,
+      total: orders.total,
+      createdAt: orders.createdAt,
+      quantity: sql<number>`sum(${orderItems.quantity})::int`,
+    })
+    .from(orderItems)
+    .innerJoin(orders, eq(orderItems.orderId, orders.id))
+    .where(eq(orders.customerId, customerId))
+    .groupBy(orderItems.orderId, orders.orderNumber, orders.status, orders.total, orders.createdAt)
+    .orderBy(sql`${orders.createdAt} desc`)
+    .limit(50);
+  return rows;
 }
 
 export async function getOrderByNumber(orderNumber: string) {
