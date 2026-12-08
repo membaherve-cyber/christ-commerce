@@ -232,6 +232,7 @@ const HOME_SECTIONS: Array<{ key: string; type: string; content: HomeSectionCont
       imageDesktop: "/images/hero/hero-poster.jpg",
       imageMobile: "/images/hero/hero-poster.jpg",
       imageAlt: { fr: "Femme élégante en blazer blanc avec bijoux argentés", en: "Elegant woman in a white blazer with silver jewellery" },
+      videoUrl: "/videos/christ-commerce-hero.mp4",
       posterImage: "/images/hero/hero-poster.jpg",
     },
   },
